@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#D65A1A"
+backgroundColor = "#FDFBF4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#18204B"
+font = "DM Sans:https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Bricolage Grotesque:https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&display=swap"
+
+[server]
+headless = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false

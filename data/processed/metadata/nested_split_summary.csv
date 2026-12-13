@@ -1,0 +1,5 @@
+dataset,n_images,n_tidak_layak,n_layak
+train_old,855,440,415
+stage1_A,641,330,311
+stage2_B,214,110,104
+test,214,110,104

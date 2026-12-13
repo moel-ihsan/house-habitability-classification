@@ -1,0 +1,6 @@
+kelompok_data,jumlah_citra,tidak_layak,layak,keterangan
+Train awal,855,440,415,Data latih sebelum dibagi menjadi Subset A dan Subset B (80%)
+Subset A,641,330,311,"Tuning enhancement, SLIC & majority voting, fitur superpixel, dan pelatihan Stage 1"
+Subset B,214,110,104,Pembentukan fitur image-level (44 fitur) dan pelatihan Stage 2 (SVM-Main)
+Test set,214,110,104,Evaluasi akhir independen seluruh skenario baseline dan enhancement (20%)
+Total,1069,550,519,Dataset lengkap citra rumah tampak depan Kota Pekanbaru (250x250 px)

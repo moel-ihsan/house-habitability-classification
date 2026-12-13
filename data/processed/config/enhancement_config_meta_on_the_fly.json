@@ -1,0 +1,176 @@
+{
+  "notebook": "01_enhancement_tuning_only_nested_revisi.ipynb",
+  "created_at": "2026-06-01T10:26:25.207802",
+  "image_processing_mode": "enhancement_on_the_fly_no_image_export_nested",
+  "random_seed": 42,
+  "base_dir": ".",
+  "revision_notes": [
+    "CLAHE: search space diperluas (clip=1.0, tile=(4,4), sigma=(75,75))",
+    "CLAHE: fitness_balanced (IE+SD+AG+PSNR+SSIM) sebagai kriteria seleksi",
+    "Retinex: G dan b dikunci (G=192, b=-30); low_clip/high_clip divariasikan",
+    "Retinex: fitness_balanced sebagai kriteria seleksi",
+    "Tuning source: Stage1_A saja (bukan full_train) untuk sterilitas Subset B"
+  ],
+  "csv_sources": {
+    "master_train_csv": "data/processed/metadata/train.csv",
+    "train_nested_stage1_A_csv": "data/processed/metadata/train_nested_stage1_A.csv",
+    "train_nested_stage2_B_csv": "data/processed/metadata/train_nested_stage2_B.csv",
+    "test_csv": "data/processed/metadata/test.csv"
+  },
+  "base_image_source": {
+    "train_img_dir": "data/raw/images/train",
+    "test_img_dir": "data/raw/images/test",
+    "note": "Pipeline membaca RAW/original image. Tidak membaca folder enhancement export."
+  },
+  "selected_wb": {
+    "wb_name": "gray_world",
+    "method": "gray_world"
+  },
+  "selected_clahe": {
+    "clahe_name": "clahe_c3p0_t4_ss30_sr30_r1",
+    "clip_limit": 3.0,
+    "tile_grid_size": [
+      4,
+      4
+    ],
+    "sigma_s": 30.0,
+    "sigma_r": 30.0,
+    "r": 1,
+    "bilateral_d": 3,
+    "fitness_balanced": 0.7715033810924832,
+    "mean_PSNR": 21.891917777322195,
+    "mean_SSIM": 0.9085486734609837,
+    "bilateral_note": "Bilateral filtering diterapkan pada channel luminance L hasil CLAHE.",
+    "selection_note": "Dipilih berdasarkan fitness_balanced (IE+SD+AG+PSNR+SSIM)."
+  },
+  "selected_retinex": {
+    "retinex_name": "msrcr_sigma(20, 100, 300)_lc5_hc95",
+    "sigma_list": [
+      20,
+      100,
+      300
+    ],
+    "G": 192.0,
+    "b": -30.0,
+    "low_clip": 5.0,
+    "high_clip": 95.0,
+    "fitness_balanced": 0.9435273001079623,
+    "mean_PSNR": 14.485365663875447,
+    "mean_SSIM": 0.8138169348080315,
+    "bilateral_note": "Retinex/MSRCR tidak menggunakan bilateral filtering.",
+    "selection_note": "G dan b dikunci; low_clip/high_clip divariasikan dan dipilih via fitness_balanced."
+  },
+  "enhancement_scenarios": {
+    "wb_nested": [
+      "wb"
+    ],
+    "clahe_nested": [
+      "clahe"
+    ],
+    "retinex_nested": [
+      "retinex"
+    ],
+    "wb_clahe_nested": [
+      "wb",
+      "clahe"
+    ],
+    "wb_retinex_nested": [
+      "wb",
+      "retinex"
+    ],
+    "clahe_retinex_nested": [
+      "clahe",
+      "retinex"
+    ],
+    "wb_clahe_retinex_nested": [
+      "wb",
+      "clahe",
+      "retinex"
+    ]
+  },
+  "legacy_scenario_aliases": {
+    "wb_best": "wb_nested",
+    "clahe_best": "clahe_nested",
+    "retinex_best": "retinex_nested",
+    "wb_clahe_best": "wb_clahe_nested",
+    "wb_retinex_best": "wb_retinex_nested",
+    "clahe_retinex_best": "clahe_retinex_nested",
+    "wb_clahe_retinex_best": "wb_clahe_retinex_nested"
+  },
+  "all_scenarios_for_documentation": {
+    "baseline_nested": [],
+    "wb_nested": [
+      "wb"
+    ],
+    "clahe_nested": [
+      "clahe"
+    ],
+    "retinex_nested": [
+      "retinex"
+    ],
+    "wb_clahe_nested": [
+      "wb",
+      "clahe"
+    ],
+    "wb_retinex_nested": [
+      "wb",
+      "retinex"
+    ],
+    "clahe_retinex_nested": [
+      "clahe",
+      "retinex"
+    ],
+    "wb_clahe_retinex_nested": [
+      "wb",
+      "clahe",
+      "retinex"
+    ]
+  },
+  "tuning": {
+    "tuning_mode": "stage1_A_only",
+    "enhancement_calibration_source": "train_nested_stage1_A_only",
+    "n_tuning_images": 641,
+    "tuning_image_list_csv": "data/processed/config/audit/tuning_image_list_stage1_A_only.csv",
+    "test_used_for_tuning": false,
+    "subset_B_used_for_tuning": false,
+    "use_stage_1_a_only_for_tuning": true
+  },
+  "split_validation": {
+    "n_train": 855,
+    "n_stage1_A": 641,
+    "n_stage2_B": 214,
+    "n_test": 214,
+    "overlap_A_B": 0,
+    "overlap_train_test": 0,
+    "overlap_A_test": 0,
+    "overlap_B_test": 0
+  },
+  "output_paths": {
+    "out_dir": "data/processed/config",
+    "metadata_json": "data/processed/config/enhancement_config_meta_on_the_fly.json",
+    "helper_py": "data/processed/config/enhancement_on_the_fly_utils.py",
+    "wb_objective_csv": "data/processed/config/wb_objective_ranked.csv",
+    "clahe_objective_csv": "data/processed/config/clahe_objective_ranked.csv",
+    "retinex_objective_csv": "data/processed/config/retinex_objective_ranked.csv",
+    "combo_objective_csv": "data/processed/config/combo_objective_summary.csv",
+    "per_image_metrics_csv": "data/processed/config/per_image_metrics/per_image_metrics_baseline_plus_enhancement_nested.csv",
+    "doc_metrics_summary_csv": "data/processed/config/documentation_metrics_summary.csv",
+    "delta_metrics_csv": "data/processed/config/delta_metrics_against_baseline.csv",
+    "interpretation_txt": "data/processed/config/enhancement_interpretation_summary_for_bab4.txt",
+    "visual_screening_dir": "data/processed/config/visual_screening",
+    "documentation_preview_dir": "data/processed/config/documentation_preview",
+    "table_dir": "data/processed/config/tables",
+    "plot_dir": "data/processed/config/plots"
+  },
+  "methodological_notes": [
+    "Notebook ini hanya menangani tuning/konfigurasi parameter enhancement.",
+    "Notebook ini tidak memproduksi atau mengekspor gambar enhancement sebagai dataset.",
+    "Enhancement dilakukan secara on-the-fly di notebook pipeline sebelum SLIC dan ekstraksi fitur.",
+    "CSV pipeline tetap menunjuk ke RAW/original image_path.",
+    "Test set tidak digunakan untuk tuning parameter enhancement.",
+    "Subset B tidak digunakan untuk tuning (sterilitas nested CV).",
+    "Model Stage 1 dan Stage 2 tetap dilatih ulang per skenario enhancement.",
+    "Retinex G dan b dikunci karena normalize_msrcr percentile clipping meng-cancel efeknya.",
+    "Fitness_balanced (IE+SD+AG+PSNR+SSIM) digunakan agar enhancement tidak terlalu agresif."
+  ]
+}

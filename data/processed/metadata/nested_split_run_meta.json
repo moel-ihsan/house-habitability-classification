@@ -1,0 +1,50 @@
+{
+  "experiment_name": "baseline_nested",
+  "base_dir": ".",
+  "notebook_dir": "./Notebooks New/Baseline_nested",
+  "source_train_csv": "data/processed/metadata/train.csv",
+  "source_test_csv": "data/processed/metadata/test.csv",
+  "stage2_size": 0.25,
+  "stage1_size": 0.75,
+  "random_state": 42,
+  "split_strategy": "train_only_nested_split_stratified",
+  "test_set_policy": "test_csv_is_not_changed",
+  "use_baseline_image_path_for_experiment_csv": true,
+  "baseline_train_img_dir": "./02_ENHANCEMENT_IMAGES/train/baseline",
+  "baseline_test_img_dir": "./02_ENHANCEMENT_IMAGES/test/baseline",
+  "n_train_old": 855,
+  "n_stage1_A": 641,
+  "n_stage2_B": 214,
+  "n_test": 214,
+  "label_distribution_train_old": {
+    "tidak_layak": 440,
+    "layak": 415
+  },
+  "label_distribution_stage1_A": {
+    "tidak_layak": 330,
+    "layak": 311
+  },
+  "label_distribution_stage2_B": {
+    "tidak_layak": 110,
+    "layak": 104
+  },
+  "label_distribution_test": {
+    "tidak_layak": 110,
+    "layak": 104
+  },
+  "overlap_check": {
+    "overlap_A_B": 0,
+    "overlap_A_test": 0,
+    "overlap_B_test": 0,
+    "missing_from_train_reconstruction": 0,
+    "extra_from_train_reconstruction": 0
+  },
+  "outputs": {
+    "train_nested_stage1_A_csv": "data/processed/metadata/train_nested_stage1_A.csv",
+    "train_nested_stage2_B_csv": "data/processed/metadata/train_nested_stage2_B.csv",
+    "data_stage1_train_baseline_nested_csv": "data/processed/metadata/data_stage1_train_baseline_nested.csv",
+    "data_stage2_train_baseline_nested_csv": "data/processed/metadata/data_stage2_train_baseline_nested.csv",
+    "data_test_baseline_nested_csv": "data/processed/metadata/data_test_baseline_nested.csv",
+    "split_summary_csv": "./05_EXPERIMENT_OUTPUTS/baseline_nested/nested_split_summary.csv"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "experiment_name": "baseline_nested",
+  "scenario_name": "baseline_nested",
+  "image_processing_mode": "baseline_original_no_image_export_nested",
+  "source_csv": "data/processed/metadata/data_stage1_train_baseline_nested.csv",
+  "rank": 1,
+  "config_tag": "nsp500_c20_thr0p45",
+  "compactness": 20.0,
+  "n_segments": 500,
+  "sigma": 1.0,
+  "max_iter": 10,
+  "voting_thr": 0.45,
+  "selection_rule": [
+    "min mean_undersegmentation_error",
+    "max mean_dice",
+    "max mean_iou",
+    "max mean_boundary_iou",
+    "min std_iou"
+  ],
+  "metrics": {
+    "n_images_success": 641,
+    "n_images_failed": 0,
+    "mean_undersegmentation_error": 0.5379702104304187,
+    "mean_iou": 0.8305073796794756,
+    "mean_dice": 0.9053206247494247,
+    "mean_f1_wall": 0.905320624249801,
+    "mean_precision_wall": 0.8893606817727694,
+    "mean_recall_wall": 0.9227429808513329,
+    "mean_accuracy": 0.9643261154446024,
+    "mean_boundary_iou": 0.5998282416755844,
+    "mean_wall_area_ratio_gt": 0.23021606240249606,
+    "mean_wall_area_ratio_pred": 0.23867946333853354,
+    "mean_wall_sp_ratio": 0.2329148900841583
+  }
+}
