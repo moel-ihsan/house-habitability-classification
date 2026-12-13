@@ -1,6 +1,6 @@
 # Illumination-Aware Wall ROI-Based House Habitability Classification
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-C85518?logo=streamlit)](#)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-C85518?logo=streamlit)](https://habitawall.streamlit.app/)
 [![Journal Article](https://img.shields.io/badge/Journal%20Article-In%20Preparation-4A6FA5)](#)
 [![UGM Thesis](https://img.shields.io/badge/UGM%20ETD-M.Cs.%20Thesis%202026-18204B)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-157A6E.svg)](LICENSE)
@@ -13,7 +13,7 @@ This study evaluates an **illumination-aware two-stage classification pipeline**
 
 ## Links & Interactive Demo
 
-- **Live Streamlit Application**: *(placeholder `#`, to be updated once deployed)*
+- **Live Streamlit Application**: https://habitawall.streamlit.app/
 - **GitHub Repository**: https://github.com/moel-ihsan/house-habitability-classification
 - **Journal Article**: *(forthcoming)*
 - **UGM M.Cs. Thesis (ETD Repository)**: *(forthcoming)*
