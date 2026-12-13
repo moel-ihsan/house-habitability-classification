@@ -22,6 +22,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from app.utils import (  # noqa: E402
+    BRAND_FAVICON_PATH,
     LIGHTING_EN,
     LINKS,
     PALETTE,
@@ -33,6 +34,7 @@ from app.utils import (  # noqa: E402
     get_stage2_model,
     inject_theme_css,
     load_asset_data_uri,
+    load_brand_mark_svg,
     load_enhancement_meta_cached,
     load_table,
     load_test_features,
@@ -48,6 +50,7 @@ from src.inference import classify_feature_vector, classify_uploaded_image  # no
 
 st.set_page_config(
     page_title="HabitaWall | House Habitability Classification",
+    page_icon=str(BRAND_FAVICON_PATH),
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -71,6 +74,7 @@ df_fi2_det = load_table("09b_feature_importance_stage2_detail.csv")
 hero_wall_uri = load_asset_data_uri("hero_wall_scan.webp")
 hero_lighting_uri = load_asset_data_uri("hero_lighting_bar.webp")
 method_pipeline_uri = load_asset_data_uri("method_pipeline.webp")
+brand_mark_nav = load_brand_mark_svg(size=24)
 
 SPLIT_LABEL_EN = {
     "Total Dataset": "Total Dataset",
@@ -88,7 +92,7 @@ render_html(
     f"""
     <div class="hero-canvas" role="banner">
       <div class="hero-nav">
-        <div class="brand-mark">Habita<span>Wall</span></div>
+        <div class="brand-mark">{brand_mark_nav}<span class="brand-mark-text">habita<span class="accent">wall</span></span></div>
         <div class="nav-meta-list">
           <span>Universitas Gadjah Mada</span>
           <span>M.Cs. Computer Science</span>

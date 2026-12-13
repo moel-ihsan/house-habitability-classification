@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="app/assets/brand/svg/07-lockup-mark-for-dark-bg.svg">
+  <img alt="HabitaWall — Illumination-Aware House Habitability Classification" src="app/assets/brand/svg/06-lockup-mark-for-light-bg.svg" width="230">
+</picture>
+
 # Illumination-Aware Wall ROI-Based House Habitability Classification
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-C85518?logo=streamlit)](https://habitawall.streamlit.app/)
@@ -82,6 +87,7 @@ All eight scenarios are applied identically on the fly across training and testi
 - `data/processed/`: locked configs, nested split metadata, and 44-feature CSVs for all 8 ROI and Full-Image setups
 - `outputs/tables/` & `outputs/figures/`: 15 verified evaluation tables and 7 publication figures
 - `app/Beranda.py` & `app/utils.py`: single-page 4-tab Streamlit dashboard (Live Demo, Benchmarks & Evaluation, Methodology & Features, Research & Citation)
+- `app/assets/brand/`: palette-adapted HabitaWall SVG logo set (`svg/`) and 64x64 browser favicon (`png/favicon-64.png`)
 - `tests/test_app_numbers.py`: automated verification suite checking exact model fidelity, SOT metrics, and Streamlit rendering
 
 ---

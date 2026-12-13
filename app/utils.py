@@ -18,6 +18,8 @@ import streamlit as st
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "app" / "assets"
+BRAND_DIR = ASSETS_DIR / "brand"
+BRAND_FAVICON_PATH = BRAND_DIR / "png" / "favicon-64.png"
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -215,17 +217,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .brand-mark {
   font-family: var(--font-display) !important;
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 21px;
+  font-weight: 700;
   color: var(--navy);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 9px;
 }
-.brand-mark span {
+.brand-mark-text {
   font-family: var(--font-display) !important;
-  color: var(--orange);
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+.brand-mark-text .accent {
+  font-family: var(--font-display) !important;
+  color: var(--orange-dark);
 }
 .nav-meta-list {
   display: flex;
@@ -887,13 +895,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .footer-brand {
   font-family: var(--font-display) !important;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--navy);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.02em;
 }
-.footer-brand span {
+.footer-brand .accent {
   font-family: var(--font-display) !important;
-  color: var(--orange);
+  color: var(--orange-dark);
 }
 .footer-text {
   font-size: 13px;
@@ -942,6 +954,17 @@ def inject_theme_css() -> None:
         """
     )
     render_html(f"<style>{APP_CSS}</style>")
+
+
+@st.cache_data
+def load_brand_mark_svg(size: int = 24) -> str:
+    """Load the palette-adapted inline SVG mark with accessible decorative attributes."""
+    path = BRAND_DIR / "svg" / "02-mark-for-light-bg.svg"
+    if not path.exists():
+        raise FileNotFoundError(f"Brand mark SVG not found: {path}")
+    svg = path.read_text(encoding="utf-8").strip()
+    svg = svg.replace('width="512" height="512"', f'width="{size}" height="{size}" aria-hidden="true" focusable="false"')
+    return svg
 
 
 @st.cache_data
@@ -1027,6 +1050,7 @@ def render_prob_bars(prob_layak: float, prob_tidak_layak: float) -> None:
 
 
 def render_footer() -> None:
+    mark_svg = load_brand_mark_svg(size=18)
     render_html(
         f"""
         <div class="site-footer" role="contentinfo">
@@ -1036,7 +1060,7 @@ def render_footer() -> None:
           </div>
           <div class="footer-grid">
             <div>
-              <div class="footer-brand">Habita<span>Wall</span></div>
+              <div class="footer-brand">{mark_svg}<span class="brand-mark-text">habita<span class="accent">wall</span></span></div>
               <p class="footer-text">
                 Master of Computer Science Research, Department of Computer Science and Electronics,
                 Universitas Gadjah Mada (2026). Author: Yullase Pratiwi. Supervisor: Wahyono, Ph.D.

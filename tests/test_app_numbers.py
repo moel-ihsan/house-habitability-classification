@@ -225,6 +225,13 @@ def test_no_deprecated_use_container_width_and_github_link():
         assert sample_img.exists(), f"Foto sampel uji tidak ditemukan: {sample_img}"
         assert sample_img.stat().st_size < 100 * 1024, f"Foto sampel terlalu berat: {sample_img}"
 
+    brand_fav = ASSETS_DIR / "brand" / "png" / "favicon-64.png"
+    brand_mark = ASSETS_DIR / "brand" / "svg" / "02-mark-for-light-bg.svg"
+    assert brand_fav.exists() and brand_mark.exists()
+    mark_svg = brand_mark.read_text(encoding="utf-8")
+    assert "#18204B" in mark_svg and "#EE6E2E" in mark_svg
+    assert "#2DD4BF" not in mark_svg
+
 
 def test_streamlit_beranda_renders_without_error_or_raw_html():
     """Pastikan app/Beranda.py berjalan tanpa exception dan tanpa kebocoran blok HTML mentah."""
