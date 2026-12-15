@@ -49,7 +49,7 @@ from app.utils import (  # noqa: E402
 from src.inference import classify_feature_vector, classify_uploaded_image  # noqa: E402
 
 st.set_page_config(
-    page_title="HabitaWall | House Habitability Classification",
+    page_title="HabitaWall",
     page_icon=str(BRAND_FAVICON_PATH),
     layout="wide",
     initial_sidebar_state="collapsed",
