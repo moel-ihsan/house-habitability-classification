@@ -1062,8 +1062,7 @@ def render_footer() -> None:
             <div>
               <div class="footer-brand">{mark_svg}<span class="brand-mark-text">habita<span class="accent">wall</span></span></div>
               <p class="footer-text">
-                Master of Computer Science Research, Department of Computer Science and Electronics,
-                Universitas Gadjah Mada (2026). Author: Yullase Pratiwi. Supervisor: Wahyono, Ph.D.
+                Developed by Yullase Pratiwi | Master of Computer Science Research, Department of Computer Science and Electronics, Universitas Gadjah Mada (2026)
               </p>
             </div>
             <div class="footer-links">
