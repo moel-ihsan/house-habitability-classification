@@ -203,7 +203,7 @@ def test_no_deprecated_use_container_width_and_github_link():
     """Pastikan tidak ada use_container_width lawas, tidak ada middle-dot/em-dash AI slop, dan aset ringan."""
     from app.utils import ASSETS_DIR, LINKS
 
-    assert LINKS["github"] == "https://github.com/moel-ihsan/house-habitability-classification"
+    assert LINKS["github"] == "https://github.com/yullasepratiwi/house-habitability-classification"
     assert LINKS["article"] == "#"
     assert LINKS["thesis_ugm"] == "#"
 

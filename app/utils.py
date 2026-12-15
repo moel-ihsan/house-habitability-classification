@@ -37,7 +37,7 @@ from src.inference import load_npz_model  # noqa: E402
 LINKS = {
     "article": "#",
     "thesis_ugm": "#",
-    "github": "https://github.com/moel-ihsan/house-habitability-classification",
+    "github": "https://github.com/yullasepratiwi/house-habitability-classification",
 }
 
 LIGHTING_EN = {"Gelap": "Dark", "Normal": "Normal", "Terang": "Bright", "Keseluruhan": "Overall"}

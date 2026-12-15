@@ -19,7 +19,7 @@ This study evaluates an **illumination-aware two-stage classification pipeline**
 ## Links & Interactive Demo
 
 - **Live Streamlit Application**: https://habitawall.streamlit.app/
-- **GitHub Repository**: https://github.com/moel-ihsan/house-habitability-classification
+- **GitHub Repository**: https://github.com/yullasepratiwi/house-habitability-classification
 - **Journal Article**: *(forthcoming)*
 - **UGM M.Cs. Thesis (ETD Repository)**: *(forthcoming)*
 
@@ -97,7 +97,7 @@ All eight scenarios are applied identically on the fly across training and testi
 Prerequisite: **Python 3.12**
 
 ```bash
-git clone https://github.com/moel-ihsan/house-habitability-classification.git
+git clone https://github.com/yullasepratiwi/house-habitability-classification.git
 cd house-habitability-classification
 
 python3.12 -m venv .venv
